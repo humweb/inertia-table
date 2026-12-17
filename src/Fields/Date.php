@@ -6,18 +6,11 @@ use Carbon\Carbon;
 
 class Date extends Field
 {
-    /**
-     * @var string
-     */
     public string $component = 'date-field';
 
-    /**
-     * @var string
-     */
     public string $dateFormat = 'Y-m-d';
 
     /**
-     * @param  string  $format
      * @return $this
      */
     public function dateFormat(string $format): static
@@ -28,11 +21,17 @@ class Date extends Field
     }
 
     /**
-     * @param $value
-     * @return string
+     * Format the value, leaving an empty one empty: `Carbon::parse(null)` is "now", so a column with
+     * no date (an unfinished test's `finished_at`) showed the day the table was viewed.
+     *
+     * @return string|null
      */
     public function transform($value)
     {
+        if ($value === null || $value === '') {
+            return null;
+        }
+
         return Carbon::parse($value)->format($this->dateFormat);
     }
 }
