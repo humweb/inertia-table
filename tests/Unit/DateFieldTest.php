@@ -10,7 +10,7 @@ it('leaves an empty date empty instead of showing today', function ($value) {
 
     expect(Date::make('Finished', 'finished_at')->transform($value))->toBeNull();
 })->with([
-    'null'         => [null],
+    'null' => [null],
     'empty string' => [''],
 ]);
 
